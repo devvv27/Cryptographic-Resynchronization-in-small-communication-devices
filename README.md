@@ -24,6 +24,13 @@ ResyncLab encrypts a fake sensor stream with Ascon (the NIST lightweight cipher)
 - Simulate a memory leak and see how many old packets each receiver exposes
 - Compare live charts, rough hardware cost, and a loss-rate sweep, then export CSV or a one-page report
 
+## Built with
+
+- React
+- Ascon-AEAD128 and Ascon-XOF128, written in plain JavaScript for this project
+- Recharts for the live charts
+- A canvas animation for the packet flow
+
 ## Running it
 
 You need Node.js. Then:
@@ -38,6 +45,19 @@ It opens at http://localhost:3000. Everything runs in the browser, so there is n
 
 To make a production build, run `npx yarn@1.22.22 build`.
 
+## Putting it online
+
+It's a static site, so it works on Vercel. Import the repo and set:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `frontend` |
+| Framework preset | Create React App |
+| Build command | `yarn build` |
+| Output directory | `build` |
+
+No environment variables are needed.
+
 ## Where things are
 
 ```
@@ -46,7 +66,7 @@ frontend/src/
   lib/sim.js          sender, channel and the four receivers
   lib/hardware.js     rough hardware cost estimates
   lib/sweep.js        batch runs over different loss rates
-  components/resync/  the dashboard pieces
+  components/resync/  the dashboard: controls, packet flow, scenarios, charts, report
   pages/Simulator.jsx the main page
 ```
 
