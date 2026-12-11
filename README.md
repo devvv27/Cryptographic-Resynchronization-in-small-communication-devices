@@ -45,6 +45,12 @@ It opens at http://localhost:3000. Everything runs in the browser, so there is n
 
 To make a production build, run `npx yarn@1.22.22 build`.
 
+To run the tests (they check Ascon against known test vectors and try forged packets on the receivers), run this in PowerShell:
+
+```
+$env:CI = 'true'; npx yarn@1.22.22 test --watchAll=false
+```
+
 ## Putting it online
 
 It's a static site, so it works on Vercel. Import the repo and set:
